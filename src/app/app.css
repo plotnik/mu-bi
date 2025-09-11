@@ -1,0 +1,107 @@
+:host {
+    display: block;
+    height: 100vh;
+    font-family: 'Roboto', sans-serif;
+}
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background-color: #f1f5f9;
+}
+
+.dark .app-container {
+    background-color: #0f172a;
+}
+
+mat-toolbar {
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+
+.flex-spacer {
+    flex: 1 1 auto;
+}
+
+.content-area {
+    flex-grow: 1; /* Allows content to fill available space */
+    overflow-y: auto; /* Adds scrolling for content if it overflows */
+    padding: 1rem;
+}
+
+.card {
+    background-color: white;
+    border-radius: 0.5rem;
+    padding: 1rem;
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    margin-bottom: 1.5rem;
+}
+
+.dark .card {
+    background-color: #1e293b;
+}
+
+mat-form-field {
+    width: 100%;
+}
+
+mat-form-field + mat-form-field {
+    margin-top: 1rem;
+}
+
+.comparison-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px; /* Adds space between text and button */
+    width: 100%;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.dark .comparison-row {
+    border-bottom-color: #334155;
+}
+
+.comparison-row:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.markdown-content {
+    flex-grow: 1; /* Allows markdown text to take up available space */
+    color: #334155;
+}
+
+.dark .markdown-content {
+    color: #cbd5e1;
+}
+
+/* Style markdown paragraphs for better readability */
+.markdown-content ::ng-deep p {
+    margin: 10px;
+}
+
+/* Increase specificity to ensure the background color is applied */
+::ng-deep .mat-form-field-appearance-fill .mat-form-field-flex {
+    background-color: rgba(0,0,0,.04);
+}
+
+/* Dark mode for form fields */
+.dark ::ng-deep .mat-form-field-appearance-fill .mat-form-field-flex {
+    background-color: rgba(255, 255, 255, .06);
+}
+
+/* Mobile-specific adjustments */
+@media (max-width: 640px) {
+    .content-area {
+        padding: 0;
+    }
+    
+    .card {
+        border-radius: 0;
+        padding: 1rem;
+    }
+}
