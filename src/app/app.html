@@ -6,10 +6,10 @@
     <span class="page-font">Bilingua</span>
     <!-- Spacer to push buttons to the right -->
     <span class="flex-spacer"></span>
-    <button mat-icon-button aria-label="Scroll down">
+    <button mat-icon-button aria-label="Scroll down" (click)="onNext()">
       <mat-icon>arrow_downward</mat-icon>
     </button>
-    <button mat-icon-button aria-label="Scroll up">
+    <button mat-icon-button aria-label="Scroll up" (click)="onPrev()">
       <mat-icon>arrow_upward</mat-icon>
     </button>
     <button mat-icon-button aria-label="Save changes" (click)="onSave()">
