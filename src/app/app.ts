@@ -6,7 +6,8 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MarkdownModule } from 'ngx-markdown';
-import { StateService } from './services/state.service';
+import { BilinguaService } from './services/bilingua.service';
+import { switchMap } from 'rxjs';
 
 @Component({
   selector: 'app-root',
@@ -24,16 +25,41 @@ import { StateService } from './services/state.service';
 })
 export class App {
   protected title = 'mu-bi';
-  private stateService = inject(StateService);
-    
+  private bilinguaService = inject(BilinguaService);  
+
   // Properties for the two-way data binding with the textareas
   editableParagraph1: string = '';
   editableParagraph2: string = '';
 
   // Sample markdown text for the labels below
-  markdownParagraph1: string = "This is the **first** source paragraph. It supports *Markdown*.";
-  markdownParagraph2: string = "Here is the _second_ source paragraph. You can click the `plus` button to add it to an editor above.";
+  markdownParagraph1: string = '';
+  markdownParagraph2: string = '';
 
+  constructor() {
+    // Call getPtr value from bilinguaService and print result, 
+    // then call getPair(0) and print result,
+    // then call getPair(1) and print result.
+
+    const handleError = (error: any, operation: string) => {
+      console.error(`Error ${operation}:`, error);
+    };
+
+    this.bilinguaService.getPars(0).pipe(
+      switchMap(pair0 => {
+        // console.log('getPair(0) result:', pair0);
+        this.editableParagraph1 = pair0.left;
+        this.editableParagraph2 = pair0.right;
+        return this.bilinguaService.getPars(1);
+      })
+    ).subscribe({
+      next: (pair1) => {
+        // console.log('getPair(1) result:', pair1);
+        this.markdownParagraph1 = pair1.left;
+        this.markdownParagraph2 = pair1.right;
+      },
+      error: (error) => handleError(error, 'in observable chain')
+    });
+  }
 
   /**
    * Placeholder function for the 'Save' button click.
