@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -6,6 +6,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MarkdownModule } from 'ngx-markdown';
+import { StateService } from './services/state.service';
 
 @Component({
   selector: 'app-root',
@@ -23,7 +24,8 @@ import { MarkdownModule } from 'ngx-markdown';
 })
 export class App {
   protected title = 'mu-bi';
-  
+  private stateService = inject(StateService);
+    
   // Properties for the two-way data binding with the textareas
   editableParagraph1: string = '';
   editableParagraph2: string = '';
@@ -31,6 +33,7 @@ export class App {
   // Sample markdown text for the labels below
   markdownParagraph1: string = "This is the **first** source paragraph. It supports *Markdown*.";
   markdownParagraph2: string = "Here is the _second_ source paragraph. You can click the `plus` button to add it to an editor above.";
+
 
   /**
    * Placeholder function for the 'Save' button click.
