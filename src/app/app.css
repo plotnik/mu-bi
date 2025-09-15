@@ -1,7 +1,7 @@
 :host {
     display: block;
     height: 100vh;
-    font-family: 'Roboto', sans-serif;
+    font-family: "Underdog", system-ui;
 }
 
 .app-container {
@@ -11,9 +11,9 @@
     background-color: #f1f5f9;
 }
 
-.dark .app-container {
+/* .dark .app-container {
     background-color: #0f172a;
-}
+} */
 
 mat-toolbar {
     box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
@@ -37,16 +37,12 @@ mat-toolbar {
     margin-bottom: 1.5rem;
 }
 
-.dark .card {
+/* .dark .card {
     background-color: #1e293b;
-}
+} */
 
 mat-form-field {
     width: 100%;
-}
-
-mat-form-field + mat-form-field {
-    margin-top: 1rem;
 }
 
 .comparison-row {
@@ -72,26 +68,8 @@ mat-form-field + mat-form-field {
 
 .markdown-content {
     flex-grow: 1; /* Allows markdown text to take up available space */
-    color: #334155;
-}
-
-.dark .markdown-content {
-    color: #cbd5e1;
-}
-
-/* Style markdown paragraphs for better readability */
-.markdown-content ::ng-deep p {
-    margin: 10px;
-}
-
-/* Increase specificity to ensure the background color is applied */
-::ng-deep .mat-form-field-appearance-fill .mat-form-field-flex {
-    background-color: rgba(0,0,0,.04);
-}
-
-/* Dark mode for form fields */
-.dark ::ng-deep .mat-form-field-appearance-fill .mat-form-field-flex {
-    background-color: rgba(255, 255, 255, .06);
+    /* color: #334155; */
+    font-size: 1.5em;
 }
 
 /* Mobile-specific adjustments */

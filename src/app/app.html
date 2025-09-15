@@ -24,16 +24,12 @@
     <div class="card">
       <!-- First Textarea -->
       <mat-form-field appearance="fill">
-        <mat-label>First Paragraph</mat-label>
-        <textarea matInput rows="5" [(ngModel)]="editableParagraph1"
-          placeholder="Enter the first paragraph here..."></textarea>
+        <textarea matInput rows="5" [(ngModel)]="editableParagraph1"></textarea>
       </mat-form-field>
 
       <!-- Second Textarea -->
       <mat-form-field appearance="fill">
-        <mat-label>Second Paragraph</mat-label>
-        <textarea matInput rows="5" [(ngModel)]="editableParagraph2"
-          placeholder="Enter the second paragraph for comparison..."></textarea>
+        <textarea matInput rows="5" [(ngModel)]="editableParagraph2"></textarea>
       </mat-form-field>
     </div>
 
@@ -42,27 +38,31 @@
     <div class="card">
       <!-- First Markdown Display Row -->
       <div class="comparison-row">
-        <div class="markdown-content">
-          <!-- ngx-markdown component renders the text -->
-          <markdown [data]="markdownParagraph1"></markdown>
-        </div>
-        <button mat-icon-button color="primary" (click)="onAdd(markdownParagraph1, 1)"
-          aria-label="Add first paragraph to editor">
-          <mat-icon>add_circle</mat-icon>
-        </button>
+      <div class="markdown-content">
+        <!-- ngx-markdown component renders the text -->
+        <markdown [data]="markdownParagraph1"></markdown>
+      </div>
       </div>
 
       <!-- Second Markdown Display Row -->
       <div class="comparison-row">
-        <div class="markdown-content">
-          <markdown [data]="markdownParagraph2"></markdown>
-        </div>
-        <button mat-icon-button color="primary" (click)="onAdd(markdownParagraph2, 2)"
-          aria-label="Add second paragraph to editor">
-          <mat-icon>add_circle</mat-icon>
-        </button>
+      <div class="markdown-content">
+        <markdown [data]="markdownParagraph2"></markdown>
+      </div>
       </div>
     </div>
+
+  <mat-toolbar color="primary">
+    <button mat-icon-button color="primary" (click)="onAdd(markdownParagraph1, 1)"
+      aria-label="Add first paragraph to editor">
+      <mat-icon>add_circle</mat-icon>
+    </button>
+    <span class="flex-spacer"></span>
+    <button mat-icon-button color="primary" (click)="onAdd(markdownParagraph2, 2)"
+      aria-label="Add second paragraph to editor">
+      <mat-icon>add_circle</mat-icon>
+    </button>
+  </mat-toolbar>
 
   </main>
 </div>
