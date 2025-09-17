@@ -86,6 +86,7 @@ ng new mu-bi --standalone
 cd mu-bi
 ng add @angular/material
 npm install ngx-markdown
+ng add @angular/pwa
 ```
 
 ### 2. Material Design Integration

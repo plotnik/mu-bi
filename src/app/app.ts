@@ -115,9 +115,9 @@ export class App {
         this.readPars();
         // Show material toast
         this.snackBar.open('Saved', 'Close', {
-          duration: 3000,
+          duration: 1000,
           horizontalPosition: 'center',
-          verticalPosition: 'bottom'
+          verticalPosition: 'top'
         });
       },
       error: (error) => {
