@@ -156,13 +156,16 @@ export class App {
       switchMap(() => {
         // After saving current paragraph, save the next paragraph from markdown fields
         return this.bilinguaService.save({ left: this.markdownParagraph1, right: this.markdownParagraph2 });
-      })
+      }),
+      switchMap(() => {
+        return this.bilinguaService.setPtr(this.ptr - 1);
+      }),
     ).subscribe({
       next: () => {
         this.readPars();
         console.log('Both current and next paragraphs saved successfully.');
         this.snackBar.open('Added', 'Close', {
-          duration: 3000,
+          duration: 1000,
           horizontalPosition: 'center',
           verticalPosition: 'bottom'
         });
